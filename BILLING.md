@@ -26,6 +26,15 @@ can sponsor *additional* storage for its users via **either or both** of two
 independent mechanisms. This is deliberate flexibility: each university has its
 own agreement with its users.
 
+**Who sets what (Frederik 2026-12-07).** An administrator sets only what the platform
+itself pays: the default and an individual free quota (Administration → Billing,
+or `occ files_accounting:freequota`). What a group owner pays - grant folders and
+home top-ups - the owner provides, by creating or changing a group; for one person,
+a group with just that member. Administrators do not add quota on behalf of those
+who pay: if it ever has to be done, it is done by hand in the database, and the
+extra effort is the point. (Per-member grant sizes set by an administrator were
+built and withdrawn for this reason: user_group_admin 1.0.57 → 1.0.58.)
+
 ### Option A — grant folder (owner-controlled storage)
 
 A separate, group-**owner-controlled** folder that appears inside each member's
