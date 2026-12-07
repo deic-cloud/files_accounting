@@ -369,39 +369,22 @@ class StorageService {
 		if (!$this->db->tableExists('uga_groups') || !$this->db->tableExists('uga_group_members')) {
 			return [];
 		}
-		// A member's own grant size (user_group_admin >= 1.0.57, set by an administrator)
-		// replaces the group's; without that column, the group's.
-		foreach ([true, false] as $withOverride) {
-			try {
-				$qb = $this->db->getQueryBuilder();
-				$qb->select('g.gid', 'g.storage_grant', 'm.storage_used')
-					->from('uga_groups', 'g')
-					->innerJoin('g', 'uga_group_members', 'm', $qb->expr()->eq('g.gid', 'm.gid'))
-					->where($qb->expr()->eq('m.uid', $qb->createNamedParameter($userId)))
-					->andWhere($qb->expr()->eq('m.status', $qb->createNamedParameter(1, IQueryBuilder::PARAM_INT)))
-					->andWhere($qb->expr()->neq('g.storage_grant', $qb->createNamedParameter('')));
-				if ($withOverride) {
-					$qb->addSelect('m.grant_override');
-				}
-				$cursor = $qb->executeQuery();
-				$rows   = $cursor->fetchAll();
-				$cursor->closeCursor();
-				foreach ($rows as &$r) {
-					if (trim((string)($r['grant_override'] ?? '')) !== '') {
-						$r['storage_grant'] = trim((string)$r['grant_override']);
-					}
-					unset($r['grant_override']);
-				}
-				unset($r);
-				return $rows;
-			} catch (\Throwable $e) {
-				if ($withOverride) {
-					continue;
-				}
-				$this->logger->debug('files_accounting: getUserMemberGroups failed: ' . $e->getMessage());
-			}
+		try {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('g.gid', 'g.storage_grant', 'm.storage_used')
+				->from('uga_groups', 'g')
+				->innerJoin('g', 'uga_group_members', 'm', $qb->expr()->eq('g.gid', 'm.gid'))
+				->where($qb->expr()->eq('m.uid', $qb->createNamedParameter($userId)))
+				->andWhere($qb->expr()->eq('m.status', $qb->createNamedParameter(1, IQueryBuilder::PARAM_INT)))
+				->andWhere($qb->expr()->neq('g.storage_grant', $qb->createNamedParameter('')));
+			$cursor = $qb->executeQuery();
+			$rows   = $cursor->fetchAll();
+			$cursor->closeCursor();
+			return $rows;
+		} catch (\Throwable $e) {
+			$this->logger->debug('files_accounting: getUserMemberGroups failed: ' . $e->getMessage());
+			return [];
 		}
-		return [];
 	}
 
 	/** Sum of storage_used across all accepted members of a group. */
