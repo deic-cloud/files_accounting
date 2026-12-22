@@ -2,7 +2,7 @@
 
 ## Overview
 
-`files_accounting` tracks per-user storage usage, generates monthly PDF invoices, and exposes a REST API that institutional customers (universities, research organisations) can use to retrieve billing data and statistics for their users. It is designed for the ScienceData master/silo architecture provided by `files_sharding`, where accounting runs centrally on the master node while storage lives on silo nodes.
+`files_accounting` tracks per-user storage usage, generates monthly PDF invoices, and exposes a REST API that institutional customers (universities, research organisations) can use to retrieve billing data and statistics for their users. It is designed for the master/silo architecture provided by `files_sharding`, where accounting runs centrally on the master node while storage lives on silo nodes.
 
 Key features:
 - Daily usage logging (files + trash) to per-user flat files

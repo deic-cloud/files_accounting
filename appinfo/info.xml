@@ -6,7 +6,7 @@
 	<description>Track storage usage, generate invoices, and expose a billing API for institutional customers.</description>
 	<version>1.0.19</version>
 	<licence>AGPL</licence>
-	<author>ScienceData</author>
+	<author mail="fror@dtu.dk">Frederik Orellana, DTU</author>
 	<namespace>FilesAccounting</namespace>
 	<category>files</category>
 	<types>
